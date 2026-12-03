@@ -1,0 +1,26 @@
+Practice emails: 120 (60 phishing, 60 normal)
+Test emails the model did not train on: 30
+
+Method           Precision  Recall     F1
+Rules only            1.00    0.47   0.64
+Rules + model         1.00    0.87   0.93
+
+Example 1: fake PayPal email
+  Risk score: 90 / 100  ->  PHISHING
+  Rule points: 100    Model chance: 81%
+  Why:
+    - Replies go to a different address than the sender
+    - A link shows one website name but goes to another site
+    - A web address copies a well-known brand name
+    - Pressure or urgent wording
+    - Asks for a password, login code or payment
+    - Failed an SPF, DKIM or DMARC sender check
+    - Generic greeting instead of your name
+  Link (defanged, do not click): hxxps://paypa1-secure-login[.]example/verify
+
+Example 2: normal bakery newsletter
+  Risk score: 11 / 100  ->  not flagged
+  Rule points: 0    Model chance: 23%
+  Why: no warning signs found
+  Link (defanged, do not click): hxxps://maple-bakery[.]example/unsubscribe
+
